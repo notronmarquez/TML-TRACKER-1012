@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Doctor Calls">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Doctor Call Tracker</title>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <h1>Doctor Calls</h1>
+        <div class="subtitle">Local PWA · Xarelto/Firialta coverage tracker</div>
+      </div>
+      <button class="icon-btn" onclick="openAddDoctor()" aria-label="Add doctor">＋</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="dashboard" class="screen active">
+      <div class="hero">
+        <h2>Monthly Dashboard</h2>
+        <div class="month" id="monthText">This month</div>
+        <div class="hero-grid">
+          <div class="hero-stat"><b id="heroDoctors">0</b><span>TML Doctors</span></div>
+          <div class="hero-stat"><b id="heroActual">0</b><span>Actual Calls</span></div>
+          <div class="hero-stat"><b id="heroTarget">0</b><span>Target Calls</span></div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="metric-card">
+          <div class="metric-title">Call Reach</div>
+          <div class="metric-value" id="reachValue">0%</div>
+          <div class="progress"><i id="reachBar"></i></div>
+          <div class="formula">Unique doctors visited ÷ total TML doctors</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Call Rate</div>
+          <div class="metric-value" id="rateValue">0%</div>
+          <div class="progress"><i id="rateBar"></i></div>
+          <div class="formula">Actual calls ÷ target calls</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Strike</div>
+          <div class="metric-value" id="strikeValue">0%</div>
+          <div class="progress"><i id="strikeBar"></i></div>
+          <div class="formula">Doctors who hit target ÷ doctors reached</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">KPI Breakdown</h3>
+        <table class="kpi-table"><tbody id="kpiBody"></tbody></table>
+      </div>
+
+      <div class="section-title">
+        <h3>Priority Doctors</h3>
+        <span>Lowest coverage first</span>
+      </div>
+      <div id="priorityList" class="doctor-list"></div>
+    </section>
+
+    <section id="doctors" class="screen">
+      <div class="toolbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" placeholder="Search doctor, specialty, hospital, status">
+        </div>
+        <div class="filters" id="filterChips"></div>
+      </div>
+      <div class="section-title">
+        <h3>TML Doctors</h3>
+        <span id="doctorCountLabel">0 shown</span>
+      </div>
+      <div id="doctorList" class="doctor-list"></div>
+    </section>
+
+    <section id="reports" class="screen">
+      <div class="panel">
+        <h3 style="margin-top:0">Monthly Report</h3>
+        <div id="reportSummary"></div>
+        <div class="form-grid" style="margin-top:14px">
+          <button class="primary" onclick="exportCSV()">Export CSV Report</button>
+          <button class="secondary" onclick="clearDemoData()">Clear Logged Calls</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Formulas Used</h3>
+        <table class="kpi-table">
+          <tr><td>Call Reach</td><td>Unique MDs visited ÷ total TML MDs</td></tr>
+          <tr><td>Call Rate</td><td>Actual calls ÷ target calls</td></tr>
+          <tr><td>Strike</td><td>MDs who hit monthly target ÷ MDs reached</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="settings" class="screen">
+      <div class="panel">
+        <h3 style="margin-top:0">Install on iPhone</h3>
+        <p class="doc-meta">Open this PWA link in Safari, tap Share, then tap Add to Home Screen. After that, open it from your Home Screen like a normal app.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Local Data</h3>
+        <p class="doc-meta">All logs are saved on this device only. Export CSV regularly for backup. Deleting browser data or removing the app may delete saved calls.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="nav-dashboard" class="nav-item active" onclick="showScreen('dashboard')"><b>⌂</b>Dashboard</button>
+    <button id="nav-doctors" class="nav-item" onclick="showScreen('doctors')"><b>☤</b>Doctors</button>
+    <button id="nav-reports" class="nav-item" onclick="showScreen('reports')"><b>▤</b>Reports</button>
+    <button id="nav-settings" class="nav-item" onclick="showScreen('settings')"><b>⚙</b>Settings</button>
+  </nav>
+
+  <dialog id="callDialog">
+    <div class="modal">
+      <h3 id="callTitle">Log Call</h3>
+      <div class="doc-meta" id="callDoctorName"></div>
+      <div class="form-grid" style="margin-top:12px">
+        <label>Date Visited <input id="dateVisited" type="date"></label>
+        <label>Product Discussed
+          <select id="productDiscussed">
+            <option>Xarelto</option>
+            <option>Firialta</option>
+            <option>Xarelto + Firialta</option>
+            <option>Others</option>
+          </select>
+        </label>
+        <label>Remarks <textarea id="remarks" placeholder="Objection, commitment, next step, response of doctor"></textarea></label>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" onclick="saveCall()">Save</button>
+        <button class="secondary" onclick="callDialog.close()">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="historyDialog">
+    <div class="modal">
+      <h3 id="historyTitle">History</h3>
+      <div class="doc-meta" id="historySub"></div>
+      <div id="historyBody" style="margin-top:10px"></div>
+      <div class="modal-actions">
+        <button class="secondary" onclick="historyDialog.close()">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="addDoctorDialog">
+    <div class="modal">
+      <h3>Add Doctor</h3>
+      <div class="form-grid">
+        <label>Doctor Name <input id="newName" placeholder="Doctor name"></label>
+        <label>Specialty <input id="newSpecialty" placeholder="Specialty"></label>
+        <label>Hospital/Clinic <input id="newHospital" placeholder="Hospital or clinic"></label>
+        <label>Target Visits/Month <input id="newTarget" type="number" min="1" max="10" value="2"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" onclick="addDoctor()">Save</button>
+        <button class="secondary" onclick="addDoctorDialog.close()">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

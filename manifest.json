@@ -1,0 +1,19 @@
+{
+  "name": "Doctor Call Tracker",
+  "short_name": "Doctor Calls",
+  "description": "Offline doctor coverage tracker with call reach, call rate, and strike computation.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
