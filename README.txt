@@ -1,32 +1,22 @@
-Doctor Call Tracker Polished PWA
+Doctor Call Tracker PWA - Manage Doctors Version
 
-Files included:
-- index.html
-- styles.css
-- app.js
-- manifest.json
-- service-worker.js
-- icon.svg
+New features:
+- Manage Doctors tab
+- Add/edit/delete doctors
+- Import CSV TML
+- Export current TML CSV
+- Reset to original uploaded TML
+- Keeps call logs where imported doctor names match existing names
 
-How to install on iPhone:
-1. Upload these files to a static host such as GitHub Pages, Netlify, or Vercel.
-2. Open the hosted link in Safari.
-3. Tap Share.
-4. Tap Add to Home Screen.
-5. Open Doctor Calls from your Home Screen.
+Upload these files to GitHub:
+index.html
+app.js
+styles.css
+manifest.json
+service-worker.js
+icon.svg
+README.txt
 
-Features:
-- Polished mobile-first PWA interface
-- Offline support
-- Preloaded TML doctors
-- Dashboard with call reach, call rate, and strike
-- Priority doctors list
-- Doctor search and specialty filters
-- Log calls with date, product discussed, and remarks
-- Call history per doctor
-- CSV report export
-- Add new doctor
-- Local device storage
+Important: Upload/replace the existing files in your GitHub repo, then wait 1-2 minutes and refresh your installed PWA.
 
-Important:
-Your call logs are saved locally on the device. Export CSV regularly.
+Updated TML from uploaded file: 135 doctors preloaded.
